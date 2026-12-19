@@ -1,0 +1,2686 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" id="meta-theme-color" content="#0B1120" />
+  <title>পদার্থবিজ্ঞান ভিডিও ক্লাস (অধ্যায় ০১–১৩)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Dynamic Chapter Variables (updated via JS) */
+      --accent: #38BDF8;
+      --accent-rgb: 56, 189, 248;
+      --bar-fill: #38BDF8;
+      --glow-gradient: radial-gradient(ellipse at 50% 40%, rgba(56, 189, 248, 0.22), transparent 72%);
+
+      /* Deep Observatory Dark Mode */
+      --bg: #0B1120;
+      --bg-grid: rgba(148, 163, 184, 0.08);
+      --surface: rgba(19, 28, 49, 0.88);
+      --surface-solid: #131C31;
+      --surface-elevated: #1A2540;
+      --surface-hover: rgba(30, 41, 68, 0.92);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.24);
+      --text: #E2E8F0;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --shadow-card: 0 12px 32px rgba(2, 6, 23, 0.42);
+      --shadow-player: 0 20px 50px rgba(2, 6, 23, 0.65);
+      --success: #22C55E;
+      --success-rgb: 34, 197, 94;
+      --math-bg: rgba(245, 158, 11, 0.12);
+      --math-border: rgba(245, 158, 11, 0.30);
+      --math-text: #FBBF24;
+      --input-bg: rgba(11, 17, 32, 0.72);
+    }
+
+    [data-theme="light"] {
+      /* Physics Lab Paper Light Mode */
+      --bg: #F8FAFC;
+      --bg-grid: rgba(15, 23, 42, 0.045);
+      --surface: rgba(255, 255, 255, 0.95);
+      --surface-solid: #FFFFFF;
+      --surface-elevated: #F1F5F9;
+      --surface-hover: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --shadow-card: 0 6px 24px rgba(15, 23, 42, 0.06);
+      --shadow-player: 0 16px 40px rgba(15, 23, 42, 0.14);
+      --success: #16A34A;
+      --success-rgb: 22, 163, 74;
+      --math-bg: rgba(217, 119, 6, 0.09);
+      --math-border: rgba(217, 119, 6, 0.28);
+      --math-text: #B45309;
+      --input-bg: #F8FAFC;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Physics Canvas Texture */
+    [data-theme="dark"] body {
+      background-image:
+        radial-gradient(circle at 15% -5%, rgba(var(--accent-rgb), 0.14), transparent 40%),
+        radial-gradient(circle at 85% 5%, rgba(var(--accent-rgb), 0.08), transparent 36%),
+        radial-gradient(var(--bg-grid) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 26px 26px;
+      background-attachment: fixed;
+    }
+
+    [data-theme="light"] body {
+      background-image:
+        radial-gradient(circle at 20% -10%, rgba(var(--accent-rgb), 0.09), transparent 42%),
+        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px, 28px 28px;
+      background-attachment: fixed;
+    }
+
+    /* Special Chapter Spectrum / Polarity Top Accent Beam */
+    .physics-beam {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--bar-fill);
+      z-index: 100;
+      transition: background 0.5s ease;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 3px;
+      z-index: 60;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: var(--surface-solid);
+      background: color-mix(in srgb, var(--surface-solid) 86%, transparent);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: rgba(var(--accent-rgb), 0.14);
+      border: 1px solid rgba(var(--accent-rgb), 0.35);
+      color: var(--accent);
+      transition: all 0.4s ease;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .motif-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+      flex-shrink: 0;
+      box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.75);
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .progress-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(var(--accent-rgb), 0.10);
+      border: 1px solid rgba(var(--accent-rgb), 0.28);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: all 0.4s ease;
+    }
+
+    .progress-pill-bar {
+      width: 44px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(var(--accent-rgb), 0.20);
+      overflow: hidden;
+    }
+
+    .progress-pill-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--bar-fill);
+      transition: width 0.4s ease, background 0.4s ease;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      color: var(--accent);
+      border-color: rgba(var(--accent-rgb), 0.45);
+      background: rgba(var(--accent-rgb), 0.10);
+    }
+
+    /* Main Workspace Grid */
+    .workspace {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    /* Left Column: Player & Details */
+    .stage-column {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: sticky;
+      top: 76px;
+    }
+
+    .player-stage {
+      position: relative;
+      border-radius: 18px;
+      padding: 3px;
+      background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.42), rgba(148, 163, 184, 0.12) 55%, rgba(var(--accent-rgb), 0.22));
+      box-shadow: var(--shadow-player);
+      transition: background 0.5s ease;
+    }
+
+    .player-stage[data-special="prism"] {
+      background: linear-gradient(135deg, #38BDF8, #8B5CF6, #D946EF, #F43F5E, #F59E0B, #10B981);
+    }
+
+    .player-stage[data-special="magnet"] {
+      background: linear-gradient(135deg, #F43F5E 0%, rgba(148,163,184,0.22) 50%, #3B82F6 100%);
+    }
+
+    /* Soft Physics Ambient Glow Behind Player */
+    .player-stage::before {
+      content: "";
+      position: absolute;
+      inset: -16px;
+      z-index: -1;
+      border-radius: 28px;
+      background: var(--glow-gradient);
+      filter: blur(22px);
+      opacity: 0.9;
+      pointer-events: none;
+      transition: background 0.55s ease, opacity 0.4s ease;
+    }
+
+    [data-theme="light"] .player-stage::before {
+      opacity: 0.48;
+    }
+
+    .player-frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 15px;
+      overflow: hidden;
+      background: #020617;
+    }
+
+    .player-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Info Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .badge-chapter {
+      background: rgba(var(--accent-rgb), 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(var(--accent-rgb), 0.32);
+    }
+
+    .badge-part {
+      font-family: 'JetBrains Mono', 'Hind Siliguri', monospace;
+      background: var(--surface-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      font-size: 0.72rem;
+    }
+
+    .badge-set {
+      background: rgba(var(--accent-rgb), 0.08);
+      color: var(--text-secondary);
+      border: 1px dashed rgba(var(--accent-rgb), 0.38);
+    }
+
+    .badge-math {
+      background: var(--math-bg);
+      color: var(--math-text);
+      border: 1px solid var(--math-border);
+    }
+
+    .lesson-heading {
+      font-size: 1.32rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .lesson-index-num {
+      color: var(--accent);
+      margin-right: 4px;
+      transition: color 0.4s ease;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: rgba(var(--accent-rgb), 0.45);
+      background: rgba(var(--accent-rgb), 0.10);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #06101F;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(var(--accent-rgb), 0.30);
+    }
+
+    [data-theme="light"] .btn-primary {
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+      background: var(--accent);
+      border-color: transparent;
+    }
+
+    .btn-complete.completed {
+      background: rgba(var(--success-rgb), 0.14);
+      border-color: rgba(var(--success-rgb), 0.45);
+      color: var(--success);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-secondary);
+      padding: 7px 10px;
+      font-size: 0.82rem;
+    }
+
+    .btn-ghost:hover {
+      color: var(--accent);
+      background: rgba(var(--accent-rgb), 0.08);
+      border-color: transparent;
+    }
+
+    /* Inline Link Editor */
+    .link-editor {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .link-editor.open {
+      display: flex;
+    }
+
+    .link-input {
+      flex: 1;
+      min-width: 210px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--input-bg);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    .link-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.16);
+    }
+
+    /* Topics & Notes Sub-grid */
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 9px;
+    }
+
+    .section-label-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .section-label svg {
+      color: var(--accent);
+      transition: color 0.4s ease;
+    }
+
+    .topics-text {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      line-height: 1.72;
+    }
+
+    .note-textarea {
+      width: 100%;
+      min-height: 92px;
+      resize: vertical;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .note-textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.15);
+    }
+
+    .save-status {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .save-status.saved {
+      color: var(--success);
+    }
+
+    /* Right Column: Syllabus Sidebar */
+    .syllabus-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 96px);
+      overflow: hidden;
+    }
+
+    .syllabus-header {
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .syllabus-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .syllabus-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .syllabus-count {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 32px 9px 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.14);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: none;
+      padding: 2px;
+    }
+
+    .search-clear.visible {
+      display: grid;
+      place-items: center;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .filter-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .filter-chip:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .filter-chip.active {
+      background: rgba(var(--accent-rgb), 0.15);
+      border-color: rgba(var(--accent-rgb), 0.45);
+      color: var(--accent);
+    }
+
+    /* Chapter Accordions */
+    .chapter-list {
+      overflow-y: auto;
+      padding: 10px 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+
+    .chapter-group {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      overflow: hidden;
+      background: var(--surface-elevated);
+      background: color-mix(in srgb, var(--surface-elevated) 55%, transparent);
+      transition: border-color 0.25s ease;
+    }
+
+    .chapter-group.has-active {
+      border-color: rgba(var(--ch-rgb), 0.45);
+    }
+
+    .chapter-toggle {
+      width: 100%;
+      padding: 11px 13px;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.2s ease;
+    }
+
+    .chapter-toggle:hover {
+      background: rgba(var(--ch-rgb), 0.08);
+    }
+
+    .chapter-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .chapter-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--ch-color);
+      flex-shrink: 0;
+      box-shadow: 0 0 0 3px rgba(var(--ch-rgb), 0.18);
+    }
+
+    .chapter-dot.prism {
+      background: conic-gradient(#38BDF8, #8B5CF6, #D946EF, #F43F5E, #F59E0B, #10B981, #38BDF8);
+    }
+
+    .chapter-dot.magnet {
+      background: linear-gradient(135deg, #F43F5E 50%, #3B82F6 50%);
+    }
+
+    .chapter-titles {
+      min-width: 0;
+    }
+
+    .chapter-num-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ch-color);
+      line-height: 1.2;
+    }
+
+    .chapter-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chapter-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .chapter-stat {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+    }
+
+    .chapter-stat.done {
+      color: var(--success);
+      border-color: rgba(var(--success-rgb), 0.35);
+      background: rgba(var(--success-rgb), 0.10);
+    }
+
+    .chevron {
+      color: var(--text-muted);
+      transition: transform 0.22s ease;
+    }
+
+    .chapter-group.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    .lesson-items {
+      display: none;
+      border-top: 1px solid var(--border);
+      padding: 6px;
+      flex-direction: column;
+      gap: 4px;
+      background: var(--surface-solid);
+      background: color-mix(in srgb, var(--surface-solid) 65%, transparent);
+    }
+
+    .chapter-group.open .lesson-items {
+      display: flex;
+    }
+
+    .set-divider {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ch-color);
+      padding: 7px 9px 4px;
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .set-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(var(--ch-rgb), 0.24);
+    }
+
+    .lesson-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-left: 3px solid transparent;
+      transition: all 0.18s ease;
+      position: relative;
+    }
+
+    .lesson-row:hover {
+      background: var(--surface-hover);
+    }
+
+    .lesson-row.active {
+      background: rgba(var(--ch-rgb), 0.12);
+      border-color: rgba(var(--ch-rgb), 0.25);
+      border-left: 3px solid var(--ch-color);
+    }
+
+    .lesson-check {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-strong);
+      background: transparent;
+      color: transparent;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .lesson-check:hover {
+      border-color: var(--ch-color);
+    }
+
+    .lesson-check.checked {
+      background: var(--success);
+      border-color: var(--success);
+      color: #FFFFFF;
+    }
+
+    .lesson-body {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .lesson-row-title {
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.38;
+    }
+
+    .lesson-row.completed-row .lesson-row-title {
+      color: var(--text-secondary);
+    }
+
+    .lesson-row-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-top: 3px;
+    }
+
+    .mini-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: var(--text-muted);
+      background: var(--surface-elevated);
+      font-family: 'JetBrains Mono', 'Hind Siliguri', monospace;
+    }
+
+    .mini-tag.math {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: var(--math-bg);
+      color: var(--math-text);
+    }
+
+    .mini-tag.note-dot {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: rgba(var(--ch-rgb), 0.12);
+      color: var(--ch-color);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Discreet Backup Popover */
+    .menu-wrap {
+      position: relative;
+    }
+
+    .popover {
+      position: absolute;
+      top: 44px;
+      right: 0;
+      width: 225px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 13px;
+      padding: 6px;
+      box-shadow: 0 16px 36px rgba(2, 6, 23, 0.35);
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+      z-index: 90;
+    }
+
+    .popover.open {
+      display: flex;
+    }
+
+    .popover-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 10px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s ease;
+    }
+
+    .popover-item:hover {
+      background: var(--surface-elevated);
+      color: var(--accent);
+    }
+
+    .popover-sep {
+      height: 1px;
+      background: var(--border);
+      margin: 3px 6px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--surface-solid);
+      color: var(--text);
+      border: 1px solid rgba(var(--accent-rgb), 0.45);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.42);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 120;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        padding: 14px;
+        gap: 16px;
+      }
+
+      .stage-column {
+        position: static;
+      }
+
+      .syllabus-card {
+        max-height: none;
+      }
+
+      .chapter-list {
+        max-height: 70vh;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header-inner {
+        padding: 10px 14px;
+      }
+
+      .brand-icon {
+        width: 34px;
+        height: 34px;
+      }
+
+      .brand-title {
+        font-size: 0.96rem;
+      }
+
+      .progress-pill-bar {
+        display: none;
+      }
+
+      .progress-pill {
+        padding: 5px 10px;
+        font-size: 0.76rem;
+      }
+
+      .card {
+        padding: 15px;
+      }
+
+      .lesson-heading {
+        font-size: 1.12rem;
+      }
+
+      .btn {
+        padding: 7px 12px;
+        font-size: 0.82rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="physics-beam" id="physicsBeam"></div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" id="brandIcon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="2.2"></circle>
+            <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(30 12 12)"></ellipse>
+            <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(150 12 12)"></ellipse>
+            <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(90 12 12)"></ellipse>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">পদার্থবিজ্ঞান ক্লাস (অধ্যায় ০১–১৩)</div>
+          <div class="brand-sub">
+            <span class="motif-dot"></span>
+            <span id="headerMotif">ব্লুপ্রিন্ট ও পরিমাপ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="progress-pill" title="সম্পন্ন ক্লাস">
+          <span id="progressText">০/৭৭ সম্পন্ন</span>
+          <div class="progress-pill-bar">
+            <div class="progress-pill-fill" id="progressBarFill"></div>
+          </div>
+        </div>
+
+        <button class="icon-btn" id="themeToggle" title="থিম পরিবর্তন (ডার্ক / লাইট)" aria-label="থিম পরিবর্তন">
+          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="themeIconMoon" style="display:none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <div class="menu-wrap">
+          <button class="icon-btn" id="menuToggle" title="ব্যাকআপ ও অপশন" aria-label="ব্যাকআপ ও অপশন">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="5" r="1.4"></circle>
+              <circle cx="12" cy="12" r="1.4"></circle>
+              <circle cx="12" cy="19" r="1.4"></circle>
+            </svg>
+          </button>
+          <div class="popover" id="optionsPopover">
+            <button class="popover-item" id="exportBackupBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              প্রগ্রেস ও নোট ব্যাকআপ
+            </button>
+            <button class="popover-item" id="importBackupBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              ব্যাকআপ রিস্টোর করুন
+            </button>
+            <div class="popover-sep"></div>
+            <button class="popover-item" id="expandAllBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 13 12 18 17 13"/><polyline points="7 6 12 11 17 6"/></svg>
+              সব অধ্যায় খুলুন / বন্ধ করুন
+            </button>
+          </div>
+          <input type="file" id="importFileInput" accept="application/json" style="display:none" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Column: Video Player + Concept Details + Personal Notes -->
+    <section class="stage-column" id="playerTop">
+      <div class="player-stage" id="playerStage">
+        <div class="player-frame-wrap">
+          <iframe
+            id="ytPlayer"
+            title="পদার্থবিজ্ঞান ভিডিও ক্লাস প্লেয়ার"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+
+      <article class="card">
+        <div class="badge-row" id="lessonBadges"></div>
+        <h1 class="lesson-heading" id="lessonHeading"></h1>
+
+        <div class="controls-bar">
+          <div class="btn-group">
+            <button class="btn" id="prevBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              পূর্ববর্তী
+            </button>
+            <button class="btn btn-primary" id="nextBtn">
+              পরবর্তী
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button class="btn btn-complete" id="completeBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+              <span id="completeBtnText">সম্পন্ন</span>
+            </button>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn btn-ghost" id="toggleEditLinkBtn" title="ভিডিও লিংক পরিবর্তন">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              লিংক এডিট
+            </button>
+            <a class="btn btn-ghost" id="ytExternalLink" href="#" target="_blank" rel="noopener noreferrer" title="ইউটিউবে খুলুন">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              YouTube
+            </a>
+          </div>
+        </div>
+
+        <div class="link-editor" id="linkEditor">
+          <input type="text" class="link-input" id="customLinkInput" placeholder="নতুন ইউটিউব লিংক বা ভিডিও ID পেস্ট করুন..." />
+          <button class="btn btn-primary" id="saveLinkBtn">সেভ</button>
+          <button class="btn" id="resetLinkBtn" title="আগের লিংক ফিরিয়ে আনুন">রিসেট</button>
+        </div>
+      </article>
+
+      <div class="details-grid">
+        <article class="card">
+          <div class="section-label">
+            <span class="section-label-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              আলোচ্য বিষয়
+            </span>
+          </div>
+          <p class="topics-text" id="topicsText"></p>
+        </article>
+
+        <article class="card">
+          <div class="section-label">
+            <span class="section-label-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+              আমার নোট
+            </span>
+            <span class="save-status" id="noteSaveStatus">স্বয়ংক্রিয়ভাবে সেভ হয়</span>
+          </div>
+          <textarea class="note-textarea" id="noteTextarea" placeholder="এই কনসেপ্টের গুরুত্বপূর্ণ সূত্র, একক বা মনে রাখার পয়েন্ট এখানে লিখে রাখুন..."></textarea>
+        </article>
+      </div>
+    </section>
+
+    <!-- Right Column: Searchable Chapter-wise Syllabus -->
+    <aside class="syllabus-card" aria-label="অধ্যায়ভিত্তিক ভিডিও তালিকা">
+      <div class="syllabus-header">
+        <div class="syllabus-top">
+          <span class="syllabus-title">অধ্যায়ভিত্তিক সূচিপত্র</span>
+          <span class="syllabus-count" id="syllabusCount">১৩ অধ্যায় • ৭৭ ক্লাস</span>
+        </div>
+
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" class="search-input" id="searchInput" placeholder="অধ্যায়, কনসেপ্ট বা P-নম্বর খুঁজুন..." />
+          <button class="search-clear" id="searchClear" aria-label="খোঁজা মুছুন">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <div class="filter-row" id="filterRow">
+          <button class="filter-chip active" data-filter="all">সব</button>
+          <button class="filter-chip" data-filter="pending">বাকি</button>
+          <button class="filter-chip" data-filter="done">সম্পন্ন</button>
+          <button class="filter-chip" data-filter="math">গাণিতিক</button>
+        </div>
+      </div>
+
+      <div class="chapter-list" id="chapterList"></div>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CHAPTERS = [
+  {
+    "id": 1,
+    "num": "অধ্যায়-০১",
+    "title": "ভৌত রাশি এবং তাদের পরিমাপ",
+    "themeName": "ব্লুপ্রিন্ট ও পরিমাপ",
+    "accent": "#38BDF8",
+    "accentLight": "#0284C7",
+    "accentRgb": "56, 189, 248",
+    "accentLightRgb": "2, 132, 199",
+    "special": null,
+    "lessons": [
+      {
+        "part": "P-01 ও P-02",
+        "title": "পদার্থবিজ্ঞানের পরিচিতি, ক্রমবিকাশ ও পরিমাপ",
+        "topics": "P-01: পদার্থবিজ্ঞান, পরিসর ও ক্রমবিকাশ (আদি পর্ব, বিজ্ঞানের উত্থানপর্ব, আধুনিক পদার্থবিজ্ঞানের সূচনা, সাম্প্রতিক পদার্থবিজ্ঞান), জগদীশচন্দ্র বসুর অবদান, পদার্থবিজ্ঞানের উদ্দেশ্য (প্রকৃতির রহস্য উদঘাটন, প্রকৃতির নিয়ম জানা ও প্রযুক্তির বিকাশ)। P-02: ভৌত রাশি ও পরিমাপ, পরিমাপের একক, উপসর্গ বা গুণিতক, মাত্রা, বৈজ্ঞানিক প্রতীক ও সংকেত, পরিমাপের যন্ত্রপাতি (স্কেইল বা রুলার, ব্যালান্স বা ভর মাপার যন্ত্র, থামা ঘড়ি), পরিমাপের ত্রুটি ও নির্ভুলতা।",
+        "videoId": "qUFVgxnyctE",
+        "isMath": false,
+        "globalIndex": 1,
+        "uid": "ch1_1"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "num": "অধ্যায়-০২",
+    "title": "গতি",
+    "themeName": "কাইনেটিক প্রবাহ",
+    "accent": "#06B6D4",
+    "accentLight": "#0891B2",
+    "accentRgb": "6, 182, 212",
+    "accentLightRgb": "8, 145, 178",
+    "special": null,
+    "lessons": [
+      {
+        "part": "P-03 ও P-04",
+        "title": "স্থিতি, গতির প্রকারভেদ ও ভৌত রাশি",
+        "topics": "P-03: স্থিতি এবং গতি, বিভিন্ন প্রকার গতি (সরলরৈখিক, ঘূর্ণন, চলন, পর্যায়বৃত্ত ও সরল স্পন্দন গতি)। P-04: স্কেলার ও ভেক্টর রাশি, দূরত্ব ও সরণ।",
+        "videoId": "Tix1L_w7QOA",
+        "isMath": false,
+        "globalIndex": 2,
+        "uid": "ch2_2"
+      },
+      {
+        "part": "P-05 ও P-06",
+        "title": "দ্রুতি, বেগ, ত্বরণ ও গতির সমীকরণ",
+        "topics": "P-05: দ্রুতি, বেগ ও ত্বরণ। P-06: গতির সমীকরণ।",
+        "videoId": "VlyZHc4uIY0",
+        "isMath": false,
+        "globalIndex": 3,
+        "uid": "ch2_3"
+      },
+      {
+        "part": "P-01 ও P-02 (লেখচিত্র)",
+        "title": "গতির লেখচিত্র (বেসিক কনসেপ্ট)",
+        "topics": "P-01 (লেখচিত্র): দূরত্ব-সময় ও বেগ-সময় লেখচিত্র। P-02 (লেখচিত্র): ত্বরণ-সময় লেখচিত্র।",
+        "videoId": "gfZzzTYgkBc",
+        "isMath": false,
+        "globalIndex": 4,
+        "uid": "ch2_4"
+      },
+      {
+        "part": "P-07 ও P-08",
+        "title": "পড়ন্ত বস্তুর সূত্র ও লেখচিত্রের প্রয়োগ",
+        "topics": "P-07: পড়ন্ত বস্তুর সূত্র। P-08: লেখচিত্র সংক্রান্ত সমস্যাবলী।",
+        "videoId": "qvqv0MBlfDM",
+        "isMath": true,
+        "globalIndex": 5,
+        "uid": "ch2_5"
+      },
+      {
+        "part": "P-09 ও P-10",
+        "title": "গাণিতিক অনুশীলন",
+        "topics": "P-09 ও P-10: অধ্যায়ভিত্তিক গাণিতিক সমস্যাবলী।",
+        "videoId": "NKnwxcyV75c",
+        "isMath": true,
+        "globalIndex": 6,
+        "uid": "ch2_6"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "num": "অধ্যায়-০৩",
+    "title": "বল",
+    "themeName": "যান্ত্রিক ভরবেগ",
+    "accent": "#6366F1",
+    "accentLight": "#4F46E5",
+    "accentRgb": "99, 102, 241",
+    "accentLightRgb": "79, 70, 229",
+    "special": null,
+    "lessons": [
+      {
+        "part": "P-11 ও P-12",
+        "title": "জড়তা, নিউটনের ১ম সূত্র, মৌলিক বল ও ভরবেগ",
+        "topics": "P-11: জড়তা ও বলের ধারণা, নিউটনের প্রথম গতিসূত্র। P-12: মৌলিক বলের প্রকৃতি (মহাকর্ষ, তড়িৎ চৌম্বক, দুর্বল নিউক্লীয় ও সবল নিউক্লীয় বল), বলের সাম্যাবস্থা ও অসাম্যাবস্থা, ভরবেগ।",
+        "videoId": "F4Y43d30EQA",
+        "isMath": false,
+        "globalIndex": 7,
+        "uid": "ch3_7"
+      },
+      {
+        "part": "P-13 ও P-14",
+        "title": "নিউটনের ২য় সূত্র ও ভরবেগের সংরক্ষণশীলতা",
+        "topics": "P-13: সংঘর্ষ, ভরবেগ ও শক্তির সংরক্ষণশীলতা, নিরাপদ ভ্রমণ (বেগ ও বল)। P-14: বস্তুর গতির উপর বলের প্রভাব নিউটনের দ্বিতীয় সূত্র।",
+        "videoId": "un78HaukZv4",
+        "isMath": false,
+        "globalIndex": 8,
+        "uid": "ch3_8"
+      },
+      {
+        "part": "P-15 ও P-16",
+        "title": "নিউটনের ৩য় সূত্র ও সংঘর্ষ",
+        "topics": "P-15: নিউটনের তৃতীয় সূত্র। P-16: সংঘর্ষ, ভরবেগ ও শক্তির সংরক্ষণশীলতা, নিরাপদ ভ্রমণ (বেগ ও বল)।",
+        "videoId": "rLolHgBVuso",
+        "isMath": false,
+        "globalIndex": 9,
+        "uid": "ch3_9"
+      },
+      {
+        "part": "P-17 ও P-18",
+        "title": "ঘর্ষণ বল ও গাণিতিক অনুশীলন",
+        "topics": "P-17: ঘর্ষণ বল ও প্রকারভেদ (স্থিতি, গতি ও আবর্ত ঘর্ষণ), গতির উপর ঘর্ষণের প্রভাব (টায়ারের পৃষ্ঠ, রাস্তার মসৃণতা, গতি নিয়ন্ত্রণ ও ব্রেকিং বল), ঘর্ষণ কমানো-বাড়ানো, ঘর্ষণ: একটি প্রয়োজনীয় উপদ্রব। P-18: গাণিতিক সমস্যাবলী।",
+        "videoId": "vqF1FvJkgqg",
+        "isMath": true,
+        "globalIndex": 10,
+        "uid": "ch3_10"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "num": "অধ্যায়-০৪",
+    "title": "কাজ, ক্ষমতা ও শক্তি",
+    "themeName": "শক্তি ও কর্মদক্ষতা",
+    "accent": "#10B981",
+    "accentLight": "#059669",
+    "accentRgb": "16, 185, 129",
+    "accentLightRgb": "5, 150, 105",
+    "special": null,
+    "lessons": [
+      {
+        "part": "P-19 ও P-20",
+        "title": "কাজ, শক্তি ও শক্তির রূপ",
+        "topics": "P-19: কাজ ও শক্তি। P-20 (মূল তালিকায় P-30): শক্তির বিভিন্ন রূপ, গতিশক্তি ও বিভব শক্তি।",
+        "videoId": "CArVYSpP4PI",
+        "isMath": false,
+        "globalIndex": 11,
+        "uid": "ch4_11"
+      },
+      {
+        "part": "P-21 ও P-22",
+        "title": "শক্তির উৎস, নিত্যতা, রূপান্তর ও ক্ষমতা",
+        "topics": "P-21: শক্তির বিভিন্ন উৎস — অনবায়নযোগ্য (জ্বালানি ও নিউক্লিয়ার শক্তি) ও নবায়নযোগ্য (জলবিদ্যুৎ, বায়োমাস, সৌরশক্তি, বায়ুশক্তি, বায়োফুয়েল), শক্তির নিত্যতা ও রূপান্তর (বিদ্যুৎ, রাসায়নিক, তাপ, যান্ত্রিক, আলোক শক্তি ও ভর) এবং পরিবেশের উপর প্রভাব। P-22: ভর ও শক্তির সম্পর্ক, ক্ষমতা।",
+        "videoId": "_vHu1tn8mlY",
+        "isMath": false,
+        "globalIndex": 12,
+        "uid": "ch4_12"
+      },
+      {
+        "part": "P-23",
+        "title": "কর্মদক্ষতা",
+        "topics": "P-23: কর্মদক্ষতা।",
+        "videoId": "fWgjMi_onU4",
+        "isMath": false,
+        "globalIndex": 13,
+        "uid": "ch4_13"
+      },
+      {
+        "part": "P-24",
+        "title": "গাণিতিক অনুশীলন",
+        "topics": "P-24: অধ্যায়ভিত্তিক গাণিতিক সমস্যাবলী।",
+        "videoId": "Q7xSa76h7es",
+        "isMath": true,
+        "globalIndex": 14,
+        "uid": "ch4_14"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "num": "অধ্যায়-০৫",
+    "title": "পদার্থের অবস্থা ও চাপ",
+    "themeName": "ফ্লুইড ও চাপ",
+    "accent": "#14B8A6",
+    "accentLight": "#0F766E",
+    "accentRgb": "20, 184, 166",
+    "accentLightRgb": "15, 118, 110",
+    "special": null,
+    "lessons": [
+      {
+        "part": "P-25",
+        "title": "চাপ ও ঘনত্ব",
+        "topics": "P-25: চাপ, ঘনত্ব, দৈনন্দিন জীবনে ঘনত্বের ব্যবহার।",
+        "videoId": "2_htYOsN1TM",
+        "isMath": false,
+        "globalIndex": 15,
+        "uid": "ch5_15"
+      },
+      {
+        "part": "P-26",
+        "title": "তরলের চাপ, প্লবতা ও আর্কিমিডিসের নীতি",
+        "topics": "P-26: তরলের ভেতর চাপ, আর্কিমিডিসের নীতি এবং প্লবতা।",
+        "videoId": "jnGGMpDp8qM",
+        "isMath": false,
+        "globalIndex": 16,
+        "uid": "ch5_16"
+      },
+      {
+        "part": "P-27",
+        "title": "বস্তুর ভাসন ও নিমজ্জন",
+        "topics": "P-27: বস্তুর ভেসে থাকা বা ডুবে যাওয়া।",
+        "videoId": "yL6Sj3DwakA",
+        "isMath": false,
+        "globalIndex": 17,
+        "uid": "ch5_17"
+      },
+      {
+        "part": "P-28",
+        "title": "প্যাসকেলের সূত্র",
+        "topics": "P-28: প্যাসকেলের সূত্র।",
+        "videoId": "sSf5aD7iuFU",
+        "isMath": false,
+        "globalIndex": 18,
+        "uid": "ch5_18"
+      },
+      {
+        "part": "P-29",
+        "title": "বায়ুমণ্ডলীয় চাপ ও টরিসেলির পরীক্ষা",
+        "topics": "P-29: বাতাসের চাপ, টরিসেলির পরীক্ষা, বাতাসের চাপ এবং আবহাওয়া।",
+        "videoId": "8ggXO08-Ekw",
+        "isMath": false,
+        "globalIndex": 19,
+        "uid": "ch5_19"
+      },
+      {
+        "part": "P-30",
+        "title": "গাণিতিক অনুশীলন (পর্ব-১)",
+        "topics": "P-30: অধ্যায়ভিত্তিক গাণিতিক সমস্যাবলী।",
+        "videoId": "pJC_OZxMXHA",
+        "isMath": true,
+        "globalIndex": 20,
+        "uid": "ch5_20"
+      },
+      {
+        "part": "P-31",
+        "title": "স্থিতিস্থাপকতা",
+        "topics": "P-31: স্থিতিস্থাপকতা।",
+        "videoId": "emuqyuP1EiM",
+        "isMath": false,
+        "globalIndex": 21,
+        "uid": "ch5_21"
+      },
+      {
+        "part": "P-32",
+        "title": "গাণিতিক অনুশীলন (পর্ব-২)",
+        "topics": "P-32: অধ্যায়ভিত্তিক গাণিতিক সমস্যাবলী।",
+        "videoId": "Yor8QgOiEjo",
+        "isMath": true,
+        "globalIndex": 22,
+        "uid": "ch5_22"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "num": "অধ্যায়-০৬",
+    "title": "বস্তুর ওপর তাপের প্রভাব",
+    "themeName": "থার্মাল ওয়েভ",
+    "accent": "#F97316",
+    "accentLight": "#EA580C",
+    "accentRgb": "249, 115, 22",
+    "accentLightRgb": "234, 88, 12",
+    "special": null,
+    "lessons": [
+      {
+        "part": "P-33",
+        "title": "তাপ, তাপমাত্রা ও অভ্যন্তরীণ শক্তি",
+        "topics": "P-33: তাপ ও তাপমাত্রা, অভ্যন্তরীণ শক্তি।",
+        "videoId": "cFs1cEEBvLA",
+        "isMath": false,
+        "globalIndex": 23,
+        "uid": "ch6_23"
+      },
+      {
+        "part": "P-34",
+        "title": "তাপীয় ধর্ম ও তাপমাত্রার স্কেল",
+        "topics": "P-34: পদার্থের তাপীয় ধর্ম, ভিন্ন স্কেলের মাঝে সম্পর্ক ও গাণিতিক সমস্যাবলী।",
+        "videoId": "_k1ZF7VOziE",
+        "isMath": true,
+        "globalIndex": 24,
+        "uid": "ch6_24"
+      },
+      {
+        "part": "P-35",
+        "title": "পদার্থের তাপীয় প্রসারণ",
+        "topics": "P-35: পদার্থের তাপীয় প্রসারণ — কঠিন পদার্থের প্রসারণ, তরল পদার্থের প্রসারণ ও গ্যাসের প্রসারণ।",
+        "videoId": "QVD1m3NGtGM",
+        "isMath": false,
+        "globalIndex": 25,
+        "uid": "ch6_25"
+      },
+      {
+        "part": "P-36",
+        "title": "অবস্থার পরিবর্তন ও বাষ্পায়ন",
+        "topics": "P-36: পদার্থের অবস্থার পরিবর্তনে তাপের প্রভাব, বাষ্পায়নের নির্ভরশীলতা (বায়ুপ্রবাহ, তরলের উপরিভাগের ক্ষেত্রফল, তরলের প্রকৃতি ও বায়ুর চাপ)।",
+        "videoId": "0wtEls_Lncw",
+        "isMath": false,
+        "globalIndex": 26,
+        "uid": "ch6_26"
+      },
+      {
+        "part": "P-37",
+        "title": "আপেক্ষিক তাপ, ক্যালোরিমিতি ও চাপের প্রভাব",
+        "topics": "P-37: আপেক্ষিক তাপ, ক্যালোরিমিতির মূলনীতি, গলনাঙ্ক এবং স্ফুটনাঙ্কের ওপর চাপের প্রভাব।",
+        "videoId": "JtmScdUwHT4",
+        "isMath": false,
+        "globalIndex": 27,
+        "uid": "ch6_27"
+      },
+      {
+        "part": "P-38",
+        "title": "আপেক্ষিক তাপ ও ক্যালোরিমিতির গাণিতিক অনুশীলন",
+        "topics": "P-38: আপেক্ষিক তাপ ও ক্যালোরিমিতির মূলনীতি সংক্রান্ত গাণিতিক সমস্যাবলী।",
+        "videoId": "uC-kwyDp84M",
+        "isMath": true,
+        "globalIndex": 28,
+        "uid": "ch6_28"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "num": "অধ্যায়-০৭",
+    "title": "তরঙ্গ ও শব্দ",
+    "themeName": "অ্যাকুস্টিক ওয়েভ",
+    "accent": "#8B5CF6",
+    "accentLight": "#7C3AED",
+    "accentRgb": "139, 92, 246",
+    "accentLightRgb": "124, 58, 237",
+    "special": null,
+    "lessons": [
+      {
+        "part": "P-39",
+        "title": "অধ্যায়ের সূচনা (টপিক উল্লেখ নেই)",
+        "topics": "P-39 (ক্রম অনুযায়ী): অধ্যায়-০৭: তরঙ্গ ও শব্দ (নির্দিষ্ট টপিকের নাম উল্লেখ নেই)।",
+        "videoId": "Lv6P8_AQL30",
+        "isMath": false,
+        "globalIndex": 29,
+        "uid": "ch7_29"
+      },
+      {
+        "part": "P-40",
+        "title": "তরঙ্গ, বৈশিষ্ট্য ও প্রকারভেদ",
+        "topics": "P-40: তরঙ্গ, তরঙ্গের বৈশিষ্ট্য ও তরঙ্গের প্রকারভেদ।",
+        "videoId": "M04bVNjapJE",
+        "isMath": false,
+        "globalIndex": 30,
+        "uid": "ch7_30"
+      },
+      {
+        "part": "P-41",
+        "title": "তরঙ্গ-সংশ্লিষ্ট রাশি, শব্দ তরঙ্গ ও প্রতিধ্বনি",
+        "topics": "P-41: তরঙ্গ-সংশ্লিষ্ট রাশি, শব্দ তরঙ্গ, শব্দ তরঙ্গের বৈশিষ্ট্য ও প্রতিধ্বনি।",
+        "videoId": "8Ao6jlgGNJ0",
+        "isMath": false,
+        "globalIndex": 31,
+        "uid": "ch7_31"
+      },
+      {
+        "part": "P-42",
+        "title": "শব্দের বেগ ও গাণিতিক অনুশীলন",
+        "topics": "P-42: শব্দের বেগের পার্থক্য ও গাণিতিক সমস্যাবলী।",
+        "videoId": "7ZtRpeZmfrA",
+        "isMath": true,
+        "globalIndex": 32,
+        "uid": "ch7_32"
+      },
+      {
+        "part": "P-43",
+        "title": "শব্দের ব্যবহার",
+        "topics": "P-43: শব্দের ব্যবহার (ত্রিমাত্রিক সিসমিক সার্ভে, আলট্রাসাউন্ড ক্লিনার)।",
+        "videoId": "rWb_MDhA3Oo",
+        "isMath": false,
+        "globalIndex": 33,
+        "uid": "ch7_33"
+      },
+      {
+        "part": "P-44",
+        "title": "সুরযুক্ত শব্দ ও শব্দদূষণ",
+        "topics": "P-44: সুরযুক্ত শব্দ ও শব্দের দূষণ।",
+        "videoId": "La6NiXIQNxM",
+        "isMath": false,
+        "globalIndex": 34,
+        "uid": "ch7_34"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "num": "অধ্যায়-০৮",
+    "title": "আলোর প্রতিফলন",
+    "themeName": "ফোটন রশ্মি",
+    "accent": "#EAB308",
+    "accentLight": "#B45309",
+    "accentRgb": "234, 179, 8",
+    "accentLightRgb": "180, 83, 9",
+    "special": null,
+    "lessons": [
+      {
+        "part": "P-45",
+        "title": "আলোর প্রকৃতি ও প্রতিফলন",
+        "topics": "P-45: আলোর প্রকৃতি ও প্রতিফলন।",
+        "videoId": "8WmEYYg_Rt4",
+        "isMath": false,
+        "globalIndex": 35,
+        "uid": "ch8_35"
+      },
+      {
+        "part": "P-46",
+        "title": "প্রতিফলনের সূত্র, শোষণ ও পৃষ্ঠভেদে প্রতিফলন",
+        "topics": "P-46: প্রতিফলনের সূত্র, শোষণ, মসৃণ এবং অমসৃণ পৃষ্ঠে প্রতিফলন।",
+        "videoId": "8hSjqR6iIFE",
+        "isMath": false,
+        "globalIndex": 36,
+        "uid": "ch8_36"
+      },
+      {
+        "part": "P-47",
+        "title": "দর্পণ, প্রতিবিম্ব ও গোলীয় আয়না",
+        "topics": "P-47: আয়না বা দর্পণ, প্রতিবিম্ব ও গোলীয় আয়না।",
+        "videoId": "cLFBmGE1hKc",
+        "isMath": false,
+        "globalIndex": 37,
+        "uid": "ch8_37"
+      },
+      {
+        "part": "P-48",
+        "title": "উত্তল আয়না ও প্রতিবিম্ব গঠন",
+        "topics": "P-48: উত্তল আয়না ও গোলীয় উত্তল আয়নার প্রতিবিম্ব।",
+        "videoId": "T6HBizywVeA",
+        "isMath": false,
+        "globalIndex": 38,
+        "uid": "ch8_38"
+      },
+      {
+        "part": "P-49",
+        "title": "অবতল আয়না ও প্রতিবিম্ব গঠন",
+        "topics": "P-49: অবতল গোলীয় আয়না, অবতল আয়নার প্রতিবিম্ব (ফোকাস দূরত্ব থেকে কম দূরত্বে ও ফোকাস দূরত্ব থেকে বেশি দূরত্বে)।",
+        "videoId": "HpDKoflfuCE",
+        "isMath": false,
+        "globalIndex": 39,
+        "uid": "ch8_39"
+      },
+      {
+        "part": "P-50",
+        "title": "বিবর্ধন ও আয়নার বাস্তব ব্যবহার",
+        "topics": "P-50: বিবর্ধন, আয়নার ব্যবহার — সাধারণ আয়না, উত্তল আয়না, অবতল আয়না ও পাহাড়ি রাস্তার অদৃশ্য বাঁক।",
+        "videoId": "DRu--3r_IVE",
+        "isMath": false,
+        "globalIndex": 40,
+        "uid": "ch8_40"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "num": "অধ্যায়-০৯",
+    "title": "আলোর প্রতিসরণ",
+    "themeName": "প্রিজম স্পেকট্রাম",
+    "accent": "#D946EF",
+    "accentLight": "#C026D3",
+    "accentRgb": "217, 70, 239",
+    "accentLightRgb": "192, 38, 211",
+    "special": "prism",
+    "lessons": [
+      {
+        "set": "সেট-১ (ধারাবাহিক সিরিজ)",
+        "part": "P-52",
+        "title": "আপেক্ষিক প্রতিসরণাঙ্ক ও গাণিতিক অনুশীলন",
+        "topics": "P-52: আপেক্ষিক প্রতিসরণাঙ্ক ও গাণিতিক সমস্যাবলী।",
+        "videoId": "18wkbfMeasw",
+        "isMath": true,
+        "globalIndex": 41,
+        "uid": "ch9_41"
+      },
+      {
+        "set": "সেট-১ (ধারাবাহিক সিরিজ)",
+        "part": "P-53",
+        "title": "পূর্ণ অভ্যন্তরীণ প্রতিফলন ও প্রাকৃতিক ঘটনা",
+        "topics": "P-53: পূর্ণ অভ্যন্তরীণ প্রতিফলন, রংধনু, মরীচিকা ও গাণিতিক সমস্যাবলী।",
+        "videoId": "jlT7NPkaHoA",
+        "isMath": true,
+        "globalIndex": 42,
+        "uid": "ch9_42"
+      },
+      {
+        "set": "সেট-১ (ধারাবাহিক সিরিজ)",
+        "part": "P-54",
+        "title": "প্রতিসরণের ব্যবহার ও লেন্সের পরিচিতি",
+        "topics": "P-54: প্রতিসরণের ব্যবহার, অপটিক্যাল ফাইবার, প্রিজম, পেরিস্কোপ ও বাইনোকুলার, লেন্স।",
+        "videoId": "2PtkfPOM8Qc",
+        "isMath": false,
+        "globalIndex": 43,
+        "uid": "ch9_43"
+      },
+      {
+        "set": "সেট-১ (ধারাবাহিক সিরিজ)",
+        "part": "P-55",
+        "title": "লেন্সের প্রকারভেদ ও অবতল লেন্স",
+        "topics": "P-55: লেন্সের প্রকারভেদ ও অবতল লেন্স।",
+        "videoId": "X8399pDMb04",
+        "isMath": false,
+        "globalIndex": 44,
+        "uid": "ch9_44"
+      },
+      {
+        "set": "সেট-১ (ধারাবাহিক সিরিজ)",
+        "part": "P-56",
+        "title": "উত্তল লেন্স ও লেন্সের ক্ষমতা",
+        "topics": "P-56: উত্তল লেন্স ও লেন্সের ক্ষমতা।",
+        "videoId": "rEBUqZqFTjQ",
+        "isMath": false,
+        "globalIndex": 45,
+        "uid": "ch9_45"
+      },
+      {
+        "set": "সেট-২ (বিকল্প সিরিজ)",
+        "part": "P-01",
+        "title": "আলোর প্রতিসরণ ও প্রতিসরণের সূত্র",
+        "topics": "P-01: আলোর প্রতিসরণ ও প্রতিসরণের সূত্র।",
+        "videoId": "abOGaChHr0A",
+        "isMath": false,
+        "globalIndex": 46,
+        "uid": "ch9_46"
+      },
+      {
+        "set": "সেট-২ (বিকল্প সিরিজ)",
+        "part": "P-02",
+        "title": "আপেক্ষিক প্রতিসরণাঙ্ক ও গাণিতিক অনুশীলন",
+        "topics": "P-02: আপেক্ষিক প্রতিসরণাঙ্ক ও গাণিতিক সমস্যাবলী।",
+        "videoId": "YFVi5Og2JqE",
+        "isMath": true,
+        "globalIndex": 47,
+        "uid": "ch9_47"
+      },
+      {
+        "set": "সেট-২ (বিকল্প সিরিজ)",
+        "part": "P-03",
+        "title": "পূর্ণ অভ্যন্তরীণ প্রতিফলন ও প্রাকৃতিক ঘটনা",
+        "topics": "P-03: পূর্ণ অভ্যন্তরীণ প্রতিফলন, রংধনু, মরীচিকা ও গাণিতিক সমস্যাবলী।",
+        "videoId": "amoyQWlnkH0",
+        "isMath": true,
+        "globalIndex": 48,
+        "uid": "ch9_48"
+      },
+      {
+        "set": "সেট-২ (বিকল্প সিরিজ)",
+        "part": "P-04",
+        "title": "প্রতিসরণের ব্যবহার ও লেন্সের প্রকারভেদ",
+        "topics": "P-04: প্রতিসরণের ব্যবহার, অপটিক্যাল ফাইবার, প্রিজম, পেরিস্কোপ ও বাইনোকুলার, লেন্স ও লেন্সের প্রকারভেদ।",
+        "videoId": "5RNAjH3ZuQc",
+        "isMath": false,
+        "globalIndex": 49,
+        "uid": "ch9_49"
+      },
+      {
+        "set": "সেট-২ (বিকল্প সিরিজ)",
+        "part": "P-05",
+        "title": "বিবর্ধন, অবতল লেন্স ও লেন্সের ক্ষমতা",
+        "topics": "P-05: বিবর্ধন, অবতল লেন্স ও লেন্সের ক্ষমতা।",
+        "videoId": "pRdnrfuNGuw",
+        "isMath": false,
+        "globalIndex": 50,
+        "uid": "ch9_50"
+      },
+      {
+        "set": "সেট-২ (বিকল্প সিরিজ)",
+        "part": "P-06",
+        "title": "উত্তল লেন্স ও গাণিতিক অনুশীলন",
+        "topics": "P-06: উত্তল লেন্স ও গাণিতিক সমস্যাবলী।",
+        "videoId": "9z1XoonP7tc",
+        "isMath": true,
+        "globalIndex": 51,
+        "uid": "ch9_51"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "num": "অধ্যায়-১০",
+    "title": "স্থির বিদ্যুৎ",
+    "themeName": "প্লাজমা আধান",
+    "accent": "#3B82F6",
+    "accentLight": "#2563EB",
+    "accentRgb": "59, 130, 246",
+    "accentLightRgb": "37, 99, 235",
+    "special": null,
+    "lessons": [
+      {
+        "set": "সেট-১ (ধারাবাহিক সিরিজ)",
+        "part": "P-57",
+        "title": "আধান ও ঘর্ষণে স্থির বিদ্যুৎ",
+        "topics": "P-57: আধান বা চার্জ, ঘর্ষণে স্থির বিদ্যুৎ তৈরি।",
+        "videoId": "Gm3twfkV4AI",
+        "isMath": false,
+        "globalIndex": 52,
+        "uid": "ch10_52"
+      },
+      {
+        "set": "সেট-১ (ধারাবাহিক সিরিজ)",
+        "part": "P-58",
+        "title": "বৈদ্যুতিক আবেশ ও ইলেকট্রোস্কোপ",
+        "topics": "P-58: বৈদ্যুতিক আবেশ ও ইলেকট্রোস্কোপ।",
+        "videoId": "lGO3pcVZ6yc",
+        "isMath": false,
+        "globalIndex": 53,
+        "uid": "ch10_53"
+      },
+      {
+        "set": "সেট-১ (ধারাবাহিক সিরিজ)",
+        "part": "P-59",
+        "title": "বৈদ্যুতিক বল",
+        "topics": "P-59: বৈদ্যুতিক বল।",
+        "videoId": "sodN5FtD5d0",
+        "isMath": false,
+        "globalIndex": 54,
+        "uid": "ch10_54"
+      },
+      {
+        "set": "সেট-১ (ধারাবাহিক সিরিজ)",
+        "part": "P-60",
+        "title": "তড়িৎ ক্ষেত্র",
+        "topics": "P-60: তড়িৎ ক্ষেত্র।",
+        "videoId": "hl8bAV6ZfhU",
+        "isMath": false,
+        "globalIndex": 55,
+        "uid": "ch10_55"
+      },
+      {
+        "set": "সেট-১ (ধারাবাহিক সিরিজ)",
+        "part": "P-61",
+        "title": "তড়িৎ বিভব, বিভব পার্থক্য ও ধারক",
+        "topics": "P-61: তড়িৎ বিভব, বিভব পার্থক্য ও ধারক।",
+        "videoId": "p7MkX1VEk2g",
+        "isMath": false,
+        "globalIndex": 56,
+        "uid": "ch10_56"
+      },
+      {
+        "set": "সেট-১ (ধারাবাহিক সিরিজ)",
+        "part": "P-62",
+        "title": "স্থির বিদ্যুতের ব্যবহার ও নিরাপত্তা",
+        "topics": "P-62: স্থির বিদ্যুতের ব্যবহার — ফটোকপি, ভ্যান ডি গ্রাফ মেশিন, জ্বালানির ট্রাক, ইলেকট্রনিক্স, বজ্রপাত ও বজ্রনিরোধক, স্থির বৈদ্যুতিক রং স্প্রে।",
+        "videoId": "3PbMBasuy9U",
+        "isMath": false,
+        "globalIndex": 57,
+        "uid": "ch10_57"
+      },
+      {
+        "set": "সেট-২ (বিকল্প সিরিজ)",
+        "part": "P-07",
+        "title": "আধান ও ঘর্ষণে স্থির বিদ্যুৎ",
+        "topics": "P-07: আধান বা চার্জ, ঘর্ষণে স্থির বিদ্যুৎ তৈরি।",
+        "videoId": "FJVMFe68oVI",
+        "isMath": false,
+        "globalIndex": 58,
+        "uid": "ch10_58"
+      },
+      {
+        "set": "সেট-২ (বিকল্প সিরিজ)",
+        "part": "P-08",
+        "title": "বৈদ্যুতিক আবেশ ও ইলেকট্রোস্কোপ",
+        "topics": "P-08: বৈদ্যুতিক আবেশ ও ইলেকট্রোস্কোপ।",
+        "videoId": "WNqFkXB5pQ8",
+        "isMath": false,
+        "globalIndex": 59,
+        "uid": "ch10_59"
+      },
+      {
+        "set": "সেট-২ (বিকল্প সিরিজ)",
+        "part": "P-09",
+        "title": "বৈদ্যুতিক বল",
+        "topics": "P-09: বৈদ্যুতিক বল।",
+        "videoId": "g-BpEBySgpQ",
+        "isMath": false,
+        "globalIndex": 60,
+        "uid": "ch10_60"
+      },
+      {
+        "set": "সেট-২ (বিকল্প সিরিজ)",
+        "part": "P-10",
+        "title": "তড়িৎ ক্ষেত্র",
+        "topics": "P-10: তড়িৎ ক্ষেত্র।",
+        "videoId": "lxkdMPNk7PQ",
+        "isMath": false,
+        "globalIndex": 61,
+        "uid": "ch10_61"
+      },
+      {
+        "set": "সেট-২ (বিকল্প সিরিজ)",
+        "part": "P-11",
+        "title": "তড়িৎ বিভব, বিভব পার্থক্য ও ধারক",
+        "topics": "P-11: তড়িৎ বিভব, বিভব পার্থক্য ও ধারক।",
+        "videoId": "ZIJpgiuyfds",
+        "isMath": false,
+        "globalIndex": 62,
+        "uid": "ch10_62"
+      },
+      {
+        "set": "সেট-২ (বিকল্প সিরিজ)",
+        "part": "P-12",
+        "title": "স্থির বিদ্যুতের ব্যবহার ও নিরাপত্তা",
+        "topics": "P-12: স্থির বিদ্যুতের ব্যবহার — ফটোকপি, ভ্যান ডি গ্রাফ মেশিন, জ্বালানির ট্রাক, ইলেকট্রনিকস, বজ্রপাত ও বজ্রনিরোধক, স্থির বৈদ্যুতিক রং স্প্রে।",
+        "videoId": "j0drX3CS0e0",
+        "isMath": false,
+        "globalIndex": 63,
+        "uid": "ch10_63"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "num": "অধ্যায়-১১",
+    "title": "চল বিদ্যুৎ",
+    "themeName": "ভোল্টেজ অ্যাম্বার",
+    "accent": "#F59E0B",
+    "accentLight": "#D97706",
+    "accentRgb": "245, 158, 11",
+    "accentLightRgb": "217, 119, 6",
+    "special": null,
+    "lessons": [
+      {
+        "part": "P-13",
+        "title": "বিদ্যুৎ প্রবাহ, তড়িৎ চালক শক্তি ও পরিবাহিতা",
+        "topics": "P-13: বিদ্যুৎ প্রবাহ, তড়িৎ চালক শক্তি এবং বিভব পার্থক্য, পরিবাহী, অপরিবাহী এবং অর্ধপরিবাহী পদার্থ, বিদ্যুৎ প্রবাহের দিক।",
+        "videoId": "3ESH7gEaTOo",
+        "isMath": false,
+        "globalIndex": 64,
+        "uid": "ch11_64"
+      },
+      {
+        "part": "P-14",
+        "title": "ও'মের সূত্র ও রোধ",
+        "topics": "P-14: বিভব পার্থক্য এবং তড়িৎপ্রবাহের মধ্যে সম্পর্ক, ও'মের সূত্র, রোধ।",
+        "videoId": "a82ecadjiUc",
+        "isMath": false,
+        "globalIndex": 65,
+        "uid": "ch11_65"
+      },
+      {
+        "part": "P-15",
+        "title": "বর্তনী বা সার্কিট বিশ্লেষণ",
+        "topics": "P-15: বর্তনী বা সার্কিট বিশ্লেষণ।",
+        "videoId": "s7O6If2MIKU",
+        "isMath": false,
+        "globalIndex": 66,
+        "uid": "ch11_66"
+      },
+      {
+        "part": "P-16",
+        "title": "তুল্য রোধ (শ্রেণি ও সমান্তরাল সংযোগ)",
+        "topics": "P-16: তুল্য রোধ: শ্রেণি সংযোগ, তুল্য রোধ: সমান্তরাল বর্তনী সংযোগ।",
+        "videoId": "oxQgmKmKESo",
+        "isMath": false,
+        "globalIndex": 67,
+        "uid": "ch11_67"
+      },
+      {
+        "part": "P-17",
+        "title": "তুল্য রোধের গাণিতিক অনুশীলন (পর্ব-১)",
+        "topics": "P-17: তুল্য রোধ: গাণিতিক সমস্যাবলী (আংশিক)।",
+        "videoId": "0cafhxU92_k",
+        "isMath": true,
+        "globalIndex": 68,
+        "uid": "ch11_68"
+      },
+      {
+        "part": "P-18",
+        "title": "তুল্য রোধের গাণিতিক অনুশীলন (পর্ব-২) ও তড়িৎ ক্ষমতা",
+        "topics": "P-18: তুল্য রোধ: গাণিতিক সমস্যাবলী (বাকি অংশ), তড়িৎ ক্ষমতা।",
+        "videoId": "t8Xly3by09Q",
+        "isMath": true,
+        "globalIndex": 69,
+        "uid": "ch11_69"
+      },
+      {
+        "part": "P-19",
+        "title": "বিদ্যুৎ সরবরাহ, নিরাপত্তা ও গৃহস্থালী বর্তনী",
+        "topics": "P-19: বিদ্যুৎ সরবরাহ, তড়িতের সিস্টেম লস, লোডশেডিং, বিদ্যুতের নিরাপদ ব্যবহার, বাসাবাড়িতে তড়িৎ বর্তনীর নকশা, প্রশ্ন সমাধান।",
+        "videoId": "ftY2CWXxWAU",
+        "isMath": false,
+        "globalIndex": 70,
+        "uid": "ch11_70"
+      },
+      {
+        "part": "P-20",
+        "title": "গাণিতিক অনুশীলন",
+        "topics": "P-20: অধ্যায়ভিত্তিক গাণিতিক সমস্যাবলী।",
+        "videoId": "6kUWPcUh2hU",
+        "isMath": true,
+        "globalIndex": 71,
+        "uid": "ch11_71"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "num": "অধ্যায়-১২",
+    "title": "বিদ্যুতের চৌম্বক ক্রিয়া",
+    "themeName": "ম্যাগনেটিক পোলারিটি",
+    "accent": "#F43F5E",
+    "accentLight": "#E11D48",
+    "accentRgb": "244, 63, 94",
+    "accentLightRgb": "225, 29, 72",
+    "special": "magnet",
+    "lessons": [
+      {
+        "part": "P-21",
+        "title": "চুম্বক, সলিনয়েড ও তাড়িতচুম্বক",
+        "topics": "P-21: চুম্বক, বিদ্যুতের চৌম্বক ক্রিয়া, সলিনয়েড ও তাড়িতচুম্বক।",
+        "videoId": "xN2EIMdC_Lo",
+        "isMath": false,
+        "globalIndex": 72,
+        "uid": "ch12_72"
+      },
+      {
+        "part": "P-22",
+        "title": "তড়িৎবাহী তারে চৌম্বক প্রভাব ও ডিসি মোটর",
+        "topics": "P-22: তড়িৎ প্রবাহী তারের ওপর চুম্বকের প্রভাব ও ডিসি মোটর।",
+        "videoId": "mS0g03w9GKQ",
+        "isMath": false,
+        "globalIndex": 73,
+        "uid": "ch12_73"
+      },
+      {
+        "part": "P-23",
+        "title": "তড়িৎ চৌম্বকীয় আবেশ, জেনারেটর ও ট্রান্সফর্মার",
+        "topics": "P-23: তড়িৎ চুম্বকীয় আবেশ, জেনারেটর ও ট্রান্সফর্মার।",
+        "videoId": "o9k4QXKMFMM",
+        "isMath": false,
+        "globalIndex": 74,
+        "uid": "ch12_74"
+      },
+      {
+        "part": "P-24",
+        "title": "গাণিতিক অনুশীলন",
+        "topics": "P-24: অধ্যায়ভিত্তিক গাণিতিক সমস্যাবলী।",
+        "videoId": "gJ7A68wlJXY",
+        "isMath": true,
+        "globalIndex": 75,
+        "uid": "ch12_75"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "num": "অধ্যায়-১৩",
+    "title": "তেজস্ক্রিয়তা ও ইলেকট্রনিক্স",
+    "themeName": "পিসিবি ও রেডিয়েশন",
+    "accent": "#22C55E",
+    "accentLight": "#16A34A",
+    "accentRgb": "34, 197, 94",
+    "accentLightRgb": "22, 163, 74",
+    "special": null,
+    "lessons": [
+      {
+        "part": "P-25",
+        "title": "তেজস্ক্রিয়তা, রশ্মি, অর্ধায়ু ও সচেতনতা",
+        "topics": "P-25: তেজস্ক্রিয়তা, আলফা রশ্মি, বিটা রশ্মি, গামা রশ্মি, অর্ধায়ু, তেজস্ক্রিয়তার ব্যবহার ও তেজস্ক্রিয়তা সম্পর্কে সচেতনতা।",
+        "videoId": "DZwFAub52VA",
+        "isMath": false,
+        "globalIndex": 76,
+        "uid": "ch13_76"
+      },
+      {
+        "part": "P-26",
+        "title": "ইলেকট্রনিক্সের ক্রমবিকাশ ও সেমিকন্ডাক্টর",
+        "topics": "P-26: ইলেকট্রনিকসের ক্রমবিকাশ, ভ্যাকুয়াম টিউব, ট্রানজিস্টর, সমন্বিত বর্তনী বা ইন্টিগ্রেটেড সার্কিট, ভবিষ্যতের ইলেকট্রনিকস, অ্যানালগ ও ডিজিটাল ইলেকট্রনিকস, সেমিকন্ডাক্টর।",
+        "videoId": "_XE_b7DRc4A",
+        "isMath": false,
+        "globalIndex": 77,
+        "uid": "ch13_77"
+      }
+    ]
+  }
+];
+
+    const ALL_LESSONS = [];
+    CHAPTERS.forEach(ch => {
+      ch.lessons.forEach(lesson => {
+        ALL_LESSONS.push({ ...lesson, chapter: ch });
+      });
+    });
+
+    const STORAGE_KEY = 'physics_studio_v2_state';
+    const DEFAULT_STATE = {
+      theme: 'dark',
+      activeUid: ALL_LESSONS[0].uid,
+      completed: {},
+      notes: {},
+      customLinks: {},
+      openChapters: { 1: true }
+    };
+
+    let state = loadState();
+    let currentFilter = 'all';
+    let searchQuery = '';
+    let noteTimer = null;
+    let toastTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+          ...parsed,
+          completed: parsed.completed || {},
+          notes: parsed.notes || {},
+          customLinks: parsed.customLinks || {},
+          openChapters: parsed.openChapters || { 1: true }
+        };
+      } catch {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+    function toBn(num) {
+      return String(num).replace(/\d/g, d => BN_DIGITS[Number(d)]);
+    }
+
+    function extractVideoId(input) {
+      const str = (input || '').trim();
+      if (!str) return null;
+      if (/^[a-zA-Z0-9_-]{11}$/.test(str)) return str;
+      const patterns = [
+        /(?:youtu\.be\/)([a-zA-Z0-9_-]{11})/,
+        /(?:youtube\.com\/watch\?.*v=)([a-zA-Z0-9_-]{11})/,
+        /(?:youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/,
+        /(?:youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/
+      ];
+      for (const re of patterns) {
+        const m = str.match(re);
+        if (m) return m[1];
+      }
+      return null;
+    }
+
+    function getActiveLesson() {
+      return ALL_LESSONS.find(l => l.uid === state.activeUid) || ALL_LESSONS[0];
+    }
+
+    function getVideoId(lesson) {
+      return state.customLinks[lesson.uid] || lesson.videoId;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function applyThemeMode(mode) {
+      state.theme = mode;
+      document.documentElement.setAttribute('data-theme', mode);
+      document.getElementById('themeIconSun').style.display = mode === 'dark' ? 'block' : 'none';
+      document.getElementById('themeIconMoon').style.display = mode === 'light' ? 'block' : 'none';
+      applyChapterColorGrading(getActiveLesson().chapter);
+      saveState();
+    }
+
+    function applyChapterColorGrading(ch) {
+      const root = document.documentElement;
+      const isLight = state.theme === 'light';
+      const color = isLight ? ch.accentLight : ch.accent;
+      const rgb = isLight ? ch.accentLightRgb : ch.accentRgb;
+
+      root.style.setProperty('--accent', color);
+      root.style.setProperty('--accent-rgb', rgb);
+
+      const stage = document.getElementById('playerStage');
+      stage.removeAttribute('data-special');
+
+      if (ch.special === 'prism') {
+        stage.setAttribute('data-special', 'prism');
+        root.style.setProperty(
+          '--bar-fill',
+          'linear-gradient(90deg, #38BDF8, #8B5CF6, #D946EF, #F43F5E, #F59E0B, #10B981)'
+        );
+        root.style.setProperty(
+          '--glow-gradient',
+          'linear-gradient(125deg, rgba(56,189,248,0.22), rgba(217,70,239,0.24), rgba(245,158,11,0.20))'
+        );
+      } else if (ch.special === 'magnet') {
+        stage.setAttribute('data-special', 'magnet');
+        root.style.setProperty('--bar-fill', 'linear-gradient(90deg, #F43F5E 0%, #3B82F6 100%)');
+        root.style.setProperty(
+          '--glow-gradient',
+          'linear-gradient(120deg, rgba(244,63,94,0.24) 0%, rgba(59,130,246,0.24) 100%)'
+        );
+      } else {
+        root.style.setProperty('--bar-fill', color);
+        root.style.setProperty(
+          '--glow-gradient',
+          `radial-gradient(ellipse at 50% 42%, rgba(${rgb}, 0.25), transparent 72%)`
+        );
+      }
+
+      document.getElementById('headerMotif').textContent = `${ch.num} • ${ch.themeName}`;
+      const metaTheme = document.getElementById('meta-theme-color');
+      if (metaTheme) metaTheme.setAttribute('content', isLight ? '#F8FAFC' : '#0B1120');
+    }
+
+    function updateProgressUI() {
+      const doneCount = ALL_LESSONS.filter(l => state.completed[l.uid]).length;
+      const total = ALL_LESSONS.length;
+      const pct = Math.round((doneCount / total) * 100);
+      document.getElementById('progressText').textContent = `${toBn(doneCount)}/${toBn(total)} সম্পন্ন`;
+      document.getElementById('progressBarFill').style.width = `${pct}%`;
+    }
+
+    function renderActiveLesson(autoplay = false) {
+      const lesson = getActiveLesson();
+      const ch = lesson.chapter;
+      const vid = getVideoId(lesson);
+
+      applyChapterColorGrading(ch);
+
+      const iframe = document.getElementById('ytPlayer');
+      const targetSrc = `https://www.youtube.com/embed/${vid}?rel=0&modestbranding=1${autoplay ? '&autoplay=1' : ''}`;
+      if (iframe.dataset.currentSrc !== targetSrc) {
+        iframe.src = targetSrc;
+        iframe.dataset.currentSrc = targetSrc;
+      }
+
+      // Badges
+      const badges = [];
+      badges.push(`<span class="badge badge-chapter"><span class="motif-dot"></span>${ch.num}: ${ch.title}</span>`);
+      badges.push(`<span class="badge badge-part">${lesson.part}</span>`);
+      if (lesson.set) {
+        badges.push(`<span class="badge badge-set">${lesson.set}</span>`);
+      }
+      if (lesson.isMath) {
+        badges.push(`<span class="badge badge-math">∑ গাণিতিক</span>`);
+      }
+      document.getElementById('lessonBadges').innerHTML = badges.join('');
+
+      document.getElementById('lessonHeading').innerHTML =
+        `<span class="lesson-index-num">${toBn(lesson.globalIndex)}.</span> ${lesson.title}`;
+      document.getElementById('topicsText').textContent = lesson.topics;
+
+      // Controls
+      const idx = ALL_LESSONS.findIndex(l => l.uid === lesson.uid);
+      document.getElementById('prevBtn').disabled = idx <= 0;
+      document.getElementById('nextBtn').disabled = idx >= ALL_LESSONS.length - 1;
+
+      const isDone = Boolean(state.completed[lesson.uid]);
+      const completeBtn = document.getElementById('completeBtn');
+      completeBtn.classList.toggle('completed', isDone);
+      document.getElementById('completeBtnText').textContent = isDone ? 'সম্পন্ন হয়েছে' : 'সম্পন্ন';
+
+      // External YT link
+      document.getElementById('ytExternalLink').href = `https://youtu.be/${vid}`;
+
+      // Link editor state
+      document.getElementById('customLinkInput').value = `https://youtu.be/${vid}`;
+      document.getElementById('linkEditor').classList.remove('open');
+
+      // Notes
+      const noteEl = document.getElementById('noteTextarea');
+      noteEl.value = state.notes[lesson.uid] || '';
+      const statusEl = document.getElementById('noteSaveStatus');
+      statusEl.textContent = noteEl.value ? 'সংরক্ষিত আছে' : 'স্বয়ংক্রিয়ভাবে সেভ হয়';
+      statusEl.classList.toggle('saved', Boolean(noteEl.value));
+
+      updateProgressUI();
+    }
+
+    function matchesLesson(lesson, ch) {
+      if (currentFilter === 'done' && !state.completed[lesson.uid]) return false;
+      if (currentFilter === 'pending' && state.completed[lesson.uid]) return false;
+      if (currentFilter === 'math' && !lesson.isMath) return false;
+
+      if (searchQuery) {
+        const hay = `${ch.num} ${ch.title} ${lesson.part} ${lesson.title} ${lesson.topics} ${lesson.set || ''}`.toLowerCase();
+        if (!hay.includes(searchQuery)) return false;
+      }
+      return true;
+    }
+
+    function renderSyllabus() {
+      const container = document.getElementById('chapterList');
+      const activeLesson = getActiveLesson();
+      const isLight = state.theme === 'light';
+      let visibleTotal = 0;
+      const htmlParts = [];
+
+      CHAPTERS.forEach(ch => {
+        const matchedLessons = ch.lessons.filter(l => matchesLesson(l, ch));
+        if (matchedLessons.length === 0) return;
+
+        visibleTotal += matchedLessons.length;
+        const chColor = isLight ? ch.accentLight : ch.accent;
+        const chRgb = isLight ? ch.accentLightRgb : ch.accentRgb;
+        const doneInCh = ch.lessons.filter(l => state.completed[l.uid]).length;
+        const allDone = doneInCh === ch.lessons.length;
+        const hasActive = ch.id === activeLesson.chapter.id;
+        const isOpen = Boolean(searchQuery) || currentFilter !== 'all' || Boolean(state.openChapters[ch.id]);
+
+        const dotClass = ch.special === 'prism' ? 'prism' : (ch.special === 'magnet' ? 'magnet' : '');
+
+        let lastSet = null;
+        const lessonsHtml = matchedLessons.map(l => {
+          let divider = '';
+          if (l.set && l.set !== lastSet) {
+            lastSet = l.set;
+            divider = `<div class="set-divider">${l.set}</div>`;
+          }
+          const isActive = l.uid === activeLesson.uid;
+          const isChecked = Boolean(state.completed[l.uid]);
+          const hasNote = Boolean((state.notes[l.uid] || '').trim());
+
+          return `${divider}
+            <div class="lesson-row ${isActive ? 'active' : ''} ${isChecked ? 'completed-row' : ''}" data-uid="${l.uid}">
+              <button class="lesson-check ${isChecked ? 'checked' : ''}" data-check="${l.uid}" title="সম্পন্ন হিসেবে চিহ্নিত করুন" aria-label="সম্পন্ন">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <div class="lesson-body">
+                <div class="lesson-row-title">${toBn(l.globalIndex)}. ${l.title}</div>
+                <div class="lesson-row-meta">
+                  <span class="mini-tag">${l.part}</span>
+                  ${l.isMath ? '<span class="mini-tag math">গাণিতিক</span>' : ''}
+                  ${hasNote ? '<span class="mini-tag note-dot">নোট</span>' : ''}
+                </div>
+              </div>
+            </div>`;
+        }).join('');
+
+        htmlParts.push(`
+          <div class="chapter-group ${isOpen ? 'open' : ''} ${hasActive ? 'has-active' : ''}" style="--ch-color:${chColor}; --ch-rgb:${chRgb};" data-chapter="${ch.id}">
+            <button class="chapter-toggle" data-toggle-ch="${ch.id}">
+              <div class="chapter-meta">
+                <span class="chapter-dot ${dotClass}"></span>
+                <div class="chapter-titles">
+                  <div class="chapter-num-row">${ch.num} • ${ch.themeName}</div>
+                  <div class="chapter-name">${ch.title}</div>
+                </div>
+              </div>
+              <div class="chapter-right">
+                <span class="chapter-stat ${allDone ? 'done' : ''}">${toBn(doneInCh)}/${toBn(ch.lessons.length)}</span>
+                <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+            </button>
+            <div class="lesson-items">${lessonsHtml}</div>
+          </div>
+        `);
+      });
+
+      if (visibleTotal === 0) {
+        container.innerHTML = `<div class="empty-state">কোনো ক্লাস পাওয়া যায়নি। সার্চ বা ফিল্টার বদলে আবার দেখুন।</div>`;
+      } else {
+        container.innerHTML = htmlParts.join('');
+      }
+
+      document.getElementById('syllabusCount').textContent =
+        visibleTotal === ALL_LESSONS.length
+          ? `১৩ অধ্যায় • ${toBn(ALL_LESSONS.length)} ক্লাস`
+          : `${toBn(visibleTotal)}টি ক্লাস পাওয়া গেছে`;
+    }
+
+    function selectLesson(uid, autoplay = true, scrollTopOnMobile = false) {
+      const target = ALL_LESSONS.find(l => l.uid === uid);
+      if (!target) return;
+      state.activeUid = uid;
+      state.openChapters[target.chapter.id] = true;
+      saveState();
+      renderActiveLesson(autoplay);
+      renderSyllabus();
+
+      if (scrollTopOnMobile && window.innerWidth <= 1024) {
+        document.getElementById('playerTop').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function toggleLessonComplete(uid) {
+      state.completed[uid] = !state.completed[uid];
+      if (!state.completed[uid]) delete state.completed[uid];
+      saveState();
+      updateProgressUI();
+      if (uid === state.activeUid) {
+        const isDone = Boolean(state.completed[uid]);
+        document.getElementById('completeBtn').classList.toggle('completed', isDone);
+        document.getElementById('completeBtnText').textContent = isDone ? 'সম্পন্ন হয়েছে' : 'সম্পন্ন';
+      }
+      renderSyllabus();
+    }
+
+    // Event Bindings
+    document.getElementById('chapterList').addEventListener('click', e => {
+      const checkBtn = e.target.closest('[data-check]');
+      if (checkBtn) {
+        e.stopPropagation();
+        toggleLessonComplete(checkBtn.dataset.check);
+        return;
+      }
+
+      const toggleBtn = e.target.closest('[data-toggle-ch]');
+      if (toggleBtn) {
+        const chId = Number(toggleBtn.dataset.toggleCh);
+        state.openChapters[chId] = !state.openChapters[chId];
+        saveState();
+        renderSyllabus();
+        return;
+      }
+
+      const row = e.target.closest('[data-uid]');
+      if (row) {
+        selectLesson(row.dataset.uid, true, true);
+      }
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      const idx = ALL_LESSONS.findIndex(l => l.uid === state.activeUid);
+      if (idx > 0) selectLesson(ALL_LESSONS[idx - 1].uid, true, false);
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      const idx = ALL_LESSONS.findIndex(l => l.uid === state.activeUid);
+      if (idx < ALL_LESSONS.length - 1) selectLesson(ALL_LESSONS[idx + 1].uid, true, false);
+    });
+
+    document.getElementById('completeBtn').addEventListener('click', () => {
+      toggleLessonComplete(state.activeUid);
+    });
+
+    // Search & Filters
+    const searchInput = document.getElementById('searchInput');
+    const searchClear = document.getElementById('searchClear');
+    searchInput.addEventListener('input', e => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      searchClear.classList.toggle('visible', Boolean(searchQuery));
+      renderSyllabus();
+    });
+
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      searchQuery = '';
+      searchClear.classList.remove('visible');
+      renderSyllabus();
+      searchInput.focus();
+    });
+
+    document.getElementById('filterRow').addEventListener('click', e => {
+      const chip = e.target.closest('.filter-chip');
+      if (!chip) return;
+      currentFilter = chip.dataset.filter;
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.toggle('active', c === chip));
+      renderSyllabus();
+    });
+
+    // Theme Toggle
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      applyThemeMode(state.theme === 'dark' ? 'light' : 'dark');
+      renderSyllabus();
+    });
+
+    // Link Editor
+    document.getElementById('toggleEditLinkBtn').addEventListener('click', () => {
+      const ed = document.getElementById('linkEditor');
+      ed.classList.toggle('open');
+      if (ed.classList.contains('open')) {
+        document.getElementById('customLinkInput').select();
+      }
+    });
+
+    document.getElementById('saveLinkBtn').addEventListener('click', () => {
+      const raw = document.getElementById('customLinkInput').value;
+      const vid = extractVideoId(raw);
+      if (!vid) {
+        showToast('সঠিক ইউটিউব লিংক বা ১১ অক্ষরের ভিডিও ID দিন');
+        return;
+      }
+      state.customLinks[state.activeUid] = vid;
+      saveState();
+      renderActiveLesson(false);
+      showToast('ভিডিও লিংক আপডেট হয়েছে');
+    });
+
+    document.getElementById('resetLinkBtn').addEventListener('click', () => {
+      delete state.customLinks[state.activeUid];
+      saveState();
+      renderActiveLesson(false);
+      showToast('মূল পিডিএফ লিংক ফিরিয়ে আনা হয়েছে');
+    });
+
+    // Auto-save Notes
+    document.getElementById('noteTextarea').addEventListener('input', e => {
+      const val = e.target.value;
+      const statusEl = document.getElementById('noteSaveStatus');
+      statusEl.textContent = 'সেভ হচ্ছে...';
+      statusEl.classList.remove('saved');
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(() => {
+        if (val.trim()) {
+          state.notes[state.activeUid] = val;
+        } else {
+          delete state.notes[state.activeUid];
+        }
+        saveState();
+        statusEl.textContent = val.trim() ? 'সংরক্ষিত ✓' : 'স্বয়ংক্রিয়ভাবে সেভ হয়';
+        statusEl.classList.toggle('saved', Boolean(val.trim()));
+        renderSyllabus();
+      }, 400);
+    });
+
+    // Options Menu & Backup/Restore
+    const menuToggle = document.getElementById('menuToggle');
+    const popover = document.getElementById('optionsPopover');
+    menuToggle.addEventListener('click', e => {
+      e.stopPropagation();
+      popover.classList.toggle('open');
+    });
+
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.menu-wrap')) popover.classList.remove('open');
+    });
+
+    document.getElementById('expandAllBtn').addEventListener('click', () => {
+      const anyClosed = CHAPTERS.some(c => !state.openChapters[c.id]);
+      CHAPTERS.forEach(c => { state.openChapters[c.id] = anyClosed; });
+      saveState();
+      renderSyllabus();
+      popover.classList.remove('open');
+    });
+
+    document.getElementById('exportBackupBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'physics_progress_backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      popover.classList.remove('open');
+      showToast('প্রগ্রেস ও নোট ডাউনলোড হয়েছে');
+    });
+
+    document.getElementById('importBackupBtn').addEventListener('click', () => {
+      popover.classList.remove('open');
+      document.getElementById('importFileInput').click();
+    });
+
+    document.getElementById('importFileInput').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          state = {
+            ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+            ...imported,
+            completed: imported.completed || {},
+            notes: imported.notes || {},
+            customLinks: imported.customLinks || {},
+            openChapters: imported.openChapters || { 1: true }
+          };
+          saveState();
+          applyThemeMode(state.theme);
+          renderActiveLesson(false);
+          renderSyllabus();
+          showToast('ব্যাকআপ সফলভাবে রিস্টোর হয়েছে');
+        } catch {
+          showToast('সঠিক ব্যাকআপ JSON ফাইল নির্বাচন করুন');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    // Keyboard shortcuts (desktop)
+    document.addEventListener('keydown', e => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key === '/') {
+        e.preventDefault();
+        searchInput.focus();
+      } else if (e.altKey && e.key === 'ArrowRight') {
+        document.getElementById('nextBtn').click();
+      } else if (e.altKey && e.key === 'ArrowLeft') {
+        document.getElementById('prevBtn').click();
+      }
+    });
+
+    // Initial Render
+    applyThemeMode(state.theme);
+    renderActiveLesson(false);
+    renderSyllabus();
+  </script>
+</body>
+</html>
